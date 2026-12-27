@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Data2 Mover</string>
+    <string name="pick_copy_button">اختيار ملف ونسخه</string>
+    <string name="status_text">اضغط الزر لاختيار ملف ونسخه إلى الوجهة المطلوبة.</string>
+</resources>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Data2 Mover</string>
-    <string name="pick_copy_button">اختيار ملف ونسخه</string>
-    <string name="status_text">اضغط الزر لاختيار ملف ونسخه إلى الوجهة المطلوبة.</string>
+    <string name="choose_source">اختيار ملف res.Developer.data2</string>
+    <string name="source_default">لم يتم اختيار ملف خارجي؛ سيتم استخدام ملف assets كبديل.</string>
+    <string name="package_label">الحزمة:</string>
+    <string name="id_label">معرّف ID:</string>
+    <string name="pick_copy_button">اختيار مجلد الوجهة ونسخ الملف</string>
+    <string name="status_text">اختر ملف المصدر أو استخدم ملفات assets، ثم اختر مجلد الوجهة.</string>
 </resources>

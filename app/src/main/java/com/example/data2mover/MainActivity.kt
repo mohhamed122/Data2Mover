@@ -137,13 +137,15 @@ class MainActivity : AppCompatActivity() {
             )
             var targetFolder: DocumentFile? = null
             for (rootPath in dataRoots) {
-                val candidate = ensurePath(packageFolder, rootPath + selectedId)
+                val candidate = findPath(packageFolder, rootPath + selectedId)
                 if (candidate != null) {
                     targetFolder = candidate
                     break
                 }
             }
-            val target = targetFolder ?: throw IOException("تعذر إنشاء سلسلة مجلدات الوجهة.")
+            val target = targetFolder ?: ensurePath(packageFolder, dataRoots[0] + selectedId)
+                ?: ensurePath(packageFolder, dataRoots[1] + selectedId)
+                ?: throw IOException("تعذر إنشاء سلسلة مجلدات الوجهة.")
 
             val sourceUri = selectedSourceUri
             val sourceLength: Long
@@ -202,6 +204,16 @@ class MainActivity : AppCompatActivity() {
         for (name in names) {
             val next = folder.findFile(name) ?: folder.createDirectory(name)
             if (next == null || !next.isDirectory) return null
+            folder = next
+        }
+        return folder
+    }
+
+    private fun findPath(root: DocumentFile, names: List<String>): DocumentFile? {
+        var folder = root
+        for (name in names) {
+            val next = folder.findFile(name) ?: return null
+            if (!next.isDirectory) return null
             folder = next
         }
         return folder
